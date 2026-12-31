@@ -41,16 +41,18 @@ export function makeFields(length, rng = Math.random) {
   return [fields[0], ...fields.slice(0, length)];
 }
 
-const deckFor = (cards, value, rng) =>
-  shuffle(cards.filter((c) => c.value === value).map((c) => c.id), rng);
+const deckFor = (cards, value, used, rng) =>
+  shuffle(cards.filter((c) => c.value === value && !used.includes(c.id)).map((c) => c.id), rng);
 
-export function createGame({ teams, length = 48, seconds = 60 }, cards, rng = Math.random) {
+// `used` = cartonașele jucate în partidele anterioare; revin abia când se termină pachetul lor.
+export function createGame({ teams, length = 48, seconds = 60, used = [] }, cards, rng = Math.random) {
   return {
     teams: teams.map((t) => ({ name: t.name, hex: t.hex, pos: 0 })),
     length,
     seconds,
     fields: makeFields(length, rng),
-    decks: Object.fromEntries(VALUES.map((v) => [v, deckFor(cards, v, rng)])),
+    decks: Object.fromEntries(VALUES.map((v) => [v, deckFor(cards, v, used, rng)])),
+    used: [...used],
     current: 0,
     turn: 1,
     phase: 'choose', // choose → ready → playing → (choose | finished); judge doar după „Anulează”
@@ -72,9 +74,13 @@ export const timeLeft = (state, now) =>
 
 function draw(state, value, cards, rng) {
   if (!state.decks[value].length) {
-    state.decks[value] = deckFor(cards, value, rng).filter((id) => id !== state.card?.id);
+    const inPlay = state.card?.id;
+    const ofValue = new Set(cards.filter((c) => c.value === value && c.id !== inPlay).map((c) => c.id));
+    state.used = state.used.filter((id) => !ofValue.has(id));
+    state.decks[value] = deckFor(cards, value, state.used, rng);
   }
   const id = state.decks[value].pop();
+  state.used.push(id);
   state.card = cards.find((c) => c.id === id);
 }
 
@@ -183,7 +189,10 @@ export function act(prev, action, { cards, now = Date.now(), rng = Math.random }
     case 'undo': {
       if (!s.undo || !['choose', 'ready', 'finished'].includes(s.phase)) return prev;
       const u = s.undo;
-      if (s.card) s.decks[s.card.value].push(s.card.id);
+      if (s.card) {
+        s.decks[s.card.value].push(s.card.id);
+        s.used = s.used.filter((id) => id !== s.card.id);
+      }
       s.teams.forEach((t, i) => { t.pos = u.pos[i]; });
       Object.assign(s, {
         current: u.current, turn: u.turn, card: u.card, swapped: u.swapped,

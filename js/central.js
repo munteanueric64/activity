@@ -27,10 +27,12 @@ function load() {
     if (saved?.code && saved.setup) {
       if (!LENGTHS.includes(saved.setup.length)) saved.setup.length = 48;
       if (!LENGTHS.includes(saved.game?.length)) saved.game = null;
+      if (saved.game && !saved.game.used) saved.game = null; // joc din versiunea cu 120 de cartonașe
+      saved.used ??= [];
       return saved;
     }
   } catch { /* salvare lipsă sau stricată: începem de la zero */ }
-  return { code: newCode(), setup: { teams: TEAMS.slice(0, 2), length: 48 }, game: null };
+  return { code: newCode(), setup: { teams: TEAMS.slice(0, 2), length: 48 }, used: [], game: null };
 }
 
 const store = load();
@@ -150,7 +152,7 @@ setInterval(() => {
 
 function startGame() {
   store.setup.teams.forEach((t, i) => { t.name = t.name.trim() || TEAMS[i].name; });
-  store.game = createGame(store.setup, CARDS);
+  store.game = createGame({ ...store.setup, used: store.used }, CARDS);
   board = null;
   save();
   broadcast();
@@ -226,6 +228,8 @@ function renderSetup() {
           ${LENGTHS.map((n) => `<button class="pill choice" data-length="${n}" aria-pressed="${n === length}">${n}</button>`).join('')}
         </fieldset>
       </div>
+      <p class="stock">Cartonașe nejucate: ${CARDS.length - store.used.length} din ${CARDS.length}
+        <button class="pill" id="reset" ${store.used.length ? '' : 'hidden'}>Amestecă-le pe toate</button></p>
       <button class="pill big" id="start"></button>
     </section>
     ${joinCard()}`;
@@ -243,6 +247,7 @@ function renderSetup() {
   app.querySelectorAll('[data-name]').forEach((input) => {
     input.oninput = () => { teams[input.dataset.name].name = input.value; save(); broadcast(); };
   });
+  app.querySelector('#reset').onclick = change(() => { store.used = []; });
   app.querySelector('#start').onclick = startGame;
 }
 
@@ -306,6 +311,7 @@ function renderGame() {
 }
 
 function endGame() {
+  store.used = store.game.used;
   store.game = null;
   board = null;
   save();

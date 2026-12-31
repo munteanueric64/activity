@@ -147,6 +147,29 @@ test('pachetul se reamestecă atunci când se termină', () => {
   }
 });
 
+test('jocul nou începe cu cartonașele nejucate', () => {
+  let s = game(2);
+  for (let i = 0; i < 30; i++) s = go(go(go(s, { type: 'choose', value: 3 }), { type: 'start' }), { type: 'resolve', winner: null });
+  const played = s.used;
+  assert.equal(new Set(played).size, 30);
+  let n = createGame({ teams: teams(2), used: played }, CARDS);
+  for (let i = 0; i < 90; i++) {
+    n = go(n, { type: 'choose', value: 3 });
+    assert.ok(!played.includes(n.card.id));
+    n = go(go(n, { type: 'start' }), { type: 'resolve', winner: null });
+  }
+  n = go(n, { type: 'choose', value: 3 });
+  assert.ok(n.card, 'pachetul terminat se reamestecă');
+  assert.deepEqual(n.used, [n.card.id]);
+});
+
+test('cartonașul întors de „Anulează” nu rămâne marcat ca jucat', () => {
+  let s = go(playing(game()), { type: 'resolve', winner: null });
+  s = go(s, { type: 'choose', value: 5 });
+  const id = s.card.id;
+  assert.ok(!go(s, { type: 'undo' }).used.includes(id));
+});
+
 test('tabla: lungimea corectă și tipuri diferite între grupurile de culori', () => {
   for (const n of [24, 40, 48]) {
     const f = makeFields(n);

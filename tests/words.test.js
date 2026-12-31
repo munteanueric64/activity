@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WORDS, CARDS } from '../js/words.js';
 
-test('fiecare listă are 80 de cuvinte', () => {
+test('fiecare listă are 240 de cuvinte', () => {
   const sizes = Object.entries(WORDS).flatMap(([v, k]) => Object.entries(k).map(([kind, w]) => [`${v} ${kind}`, w.length]));
-  assert.deepEqual(sizes.filter(([, n]) => n !== 80), []);
+  assert.deepEqual(sizes.filter(([, n]) => n !== 240), []);
 });
 
 test('nu există cuvinte duble', () => {
@@ -18,8 +18,8 @@ test('nu există cuvinte duble', () => {
   assert.deepEqual(dup, []);
 });
 
-test('120 de cartonașe complete, cu diacritice moderne', () => {
-  assert.equal(CARDS.length, 120);
+test('360 de cartonașe complete, cu diacritice moderne', () => {
+  assert.equal(CARDS.length, 360);
   assert.ok(CARDS.every((c) => c.words.length === 6 && c.words.every(Boolean) && c.red >= 0 && c.red < 6));
   assert.ok(!/[şţŞŢ]/.test(JSON.stringify(CARDS)), 'folosește ș/ț cu virgulă, nu cu sedilă');
 });

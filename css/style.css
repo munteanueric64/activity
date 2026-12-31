@@ -95,6 +95,8 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .team input { flex: 1; min-width: 0; font: 400 1.35em/1.2 Titlu, sans-serif; border: 0; border-bottom: 3px dashed #0005; background: none; }
 .seat { background: #f4f2ea; border-radius: 99px; padding: .15em .7em; font-size: .9rem; white-space: nowrap; }
 .seat.on { background: var(--ink); color: #fff; }
+.stock { color: #fff; font-size: 1.15em; text-shadow: 0 1px 3px #0008; }
+.stock .pill { font-size: .85em; margin-left: .5em; }
 .options { display: flex; flex-wrap: wrap; gap: 2em; }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: .5em; }
 legend { font-size: 1.15em; color: #fff; padding: 0 0 .3em; text-shadow: 0 1px 3px #0008; }

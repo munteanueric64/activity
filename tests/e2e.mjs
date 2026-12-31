@@ -158,6 +158,12 @@ try {
   await central.locator('#new').click();
   await phones[0].getByText('Sunteți conectați').waitFor();
 
+  const left = Number((await central.locator('.stock').innerText()).match(/\d+/)[0]);
+  assert.ok(left < 360 && left > 340, 'cartonașele jucate sunt ținute minte');
+  await central.reload();
+  assert.match(await central.locator('.stock').innerText(), new RegExp(`${left} din 360`));
+  await shot(central, 'laptop-joc-nou');
+
   assert.deepEqual(errors, []);
   console.log('E2E: totul a trecut');
 } catch (e) {

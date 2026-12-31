@@ -23,7 +23,7 @@ Laptopul și telefoanele au nevoie de internet. Dacă un telefon nu se conecteaz
 
 ## Cuvinte
 
-Toate sunt în [`js/words.js`](js/words.js) și se pot edita direct.
+Toate sunt în [`js/words.js`](js/words.js) și se pot edita direct: 360 de cartonașe, câte 120 pentru fiecare cifră. Laptopul ține minte cartonașele jucate, iar un joc nou începe cu cele rămase.
 
 ## Dezvoltare
 
