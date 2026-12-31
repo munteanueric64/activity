@@ -11,7 +11,7 @@ export const SLOTS = [
 ];
 
 export const VALUES = [3, 4, 5];
-export const LENGTHS = [24, 36, 48];
+export const LENGTHS = [24, 40, 48]; // rânduri pare de câte 4, ca drumul să iasă în dreapta, la final
 export const OPEN = { own: 6, other: 4, performer: 2 };
 export const BUMP = 3;
 
@@ -24,23 +24,27 @@ export function shuffle(list, rng = Math.random) {
   return a;
 }
 
+// Pozițiile: 0 = start, 1…length = câmpuri, length + 1 = final.
+// De la start se joacă culoarea primului câmp.
+export const goalOf = (state) => state.length + 1;
+
 // Fiecare grup de 6 câmpuri are toate culorile, dar în altă ordine. Cu o ordine fixă,
 // un avans de 3 ar duce mereu la același tip de probă.
 export function makeFields(length, rng = Math.random) {
   const fields = [];
-  while (fields.length < length + 1) {
+  while (fields.length < length) {
     let block;
     do block = shuffle([0, 1, 2, 3, 4, 5], rng);
     while (fields.length && SLOTS[block[0]].kind === SLOTS[fields.at(-1)].kind);
     fields.push(...block);
   }
-  return fields.slice(0, length + 1);
+  return [fields[0], ...fields.slice(0, length)];
 }
 
 const deckFor = (cards, value, rng) =>
   shuffle(cards.filter((c) => c.value === value).map((c) => c.id), rng);
 
-export function createGame({ teams, length = 36, seconds = 60 }, cards, rng = Math.random) {
+export function createGame({ teams, length = 48, seconds = 60 }, cards, rng = Math.random) {
   return {
     teams: teams.map((t) => ({ name: t.name, hex: t.hex, pos: 0 })),
     length,
@@ -76,10 +80,10 @@ function draw(state, value, cards, rng) {
 
 function move(state, team, steps, bump, result) {
   const from = state.teams[team].pos;
-  const to = Math.min(state.length, from + steps);
+  const to = Math.min(goalOf(state), from + steps);
   state.teams[team].pos = to;
   result.moves.push({ team, from, to });
-  if (to === state.length) {
+  if (to === goalOf(state)) {
     state.winner ??= team;
     return;
   }

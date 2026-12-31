@@ -4,16 +4,34 @@ import { SLOTS } from './engine.js';
 export const esc = (text) =>
   String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const ICONS = {
-  desen: '<path d="M10 38l3-11L32 8q3-2 6 1t1 6L20 35z"/><path d="M28 12l8 8M13 27l8 8M7 43q10-4 17 0t17-2"/>',
-  vorbit: '<path d="M24 7c11 0 18 6 18 14s-7 14-18 14l-4 0L9 42l3-10C8 29 6 25 6 21 6 13 13 7 24 7z"/><path d="M15 18h18M15 25h12"/>',
-  'mimă': '<circle cx="24" cy="12" r="6"/><path d="M24 18v14M24 32l-7 11M24 32l7 11M24 23l-11-3-3-10M24 23l11-3 3-10M6 9l4 1 1-5M42 9l-4 1-1-5"/>',
+// Ilustrații proprii, desenate într-un pătrat de 60 × 60 cu centrul în (0, 0).
+const ART = {
+  desen: `
+    <path d="M-28 6L8 -4 28 14-8 27z" fill="#fff"/>
+    <path d="M-15 11q5-9 9-2t9-3 8 3" fill="none" stroke="#d3121b"/>
+    <path d="M1 9L4-1 21-27l8 5L12 4z" fill="#ffb01f"/><path d="M1 9L4-1l8 5z" fill="#f6d9b4"/><path d="M1 9l1-4 3 2z" fill="#241f21"/>
+    <path d="M21-27l3-3 7 5-2 3z" fill="#ff7f9a"/>
+    <path d="M30 6q-9 5-15 1-5-2-3-5-5-2-1-6-3-5 3-6 2-5 8-2l8 4z" fill="#f3bd93"/><path d="M12 2l7 1M11-4l8 1" fill="none"/>`,
+  vorbit: `
+    <path d="M-29 29q1-15 14-16 14 1 16 16z" fill="#7a3fc4"/>
+    <path d="M-18 6h8v10q-4 4-8 0z" fill="#e8a87c"/>
+    <path d="M-26-6q0-15 13-15T0-6q0 16-13 16T-26-6z" fill="#f3bd93"/>
+    <path d="M-27-3q-5-22 12-23Q0-27 2-13-7-12-13-17q-4 8-10 8-1 4-4 6z" fill="#3b2417"/>
+    <circle cx="-16" cy="-6" r="1.600" fill="#241f21" stroke="none"/><circle cx="-7" cy="-6" r="1.600" fill="#241f21" stroke="none"/>
+    <path d="M-15 0h9q-1 7-5 7t-4-7z" fill="#a81620"/>
+    <path d="M15-28q14 0 14 12T15-4q-4 0-6-1L2 0l2-8q-3-3-3-8 0-12 14-12z" fill="#fff"/>
+    <path d="M8-19h14M8-13h9" fill="none" stroke-width="2.500"/>`,
+  'mimă': `
+    <path d="M-17 29q0-18 17-18t17 18z" fill="#fff"/><path d="M-15 19h30M-17 25h34" fill="none" stroke-width="3"/>
+    <path d="M-14 20L-24 6M14 20L24 6" fill="none" stroke-width="8"/><path d="M-14 20L-24 6M14 20L24 6" fill="none" stroke="#fff" stroke-width="4.500"/>
+    <path d="M-29 5q-2-8 1-13l2 5 1-7 3 7 3-4q1 8-3 13z" fill="#fff"/><path d="M29 5q2-8-1-13l-2 5-1-7-3 7-3-4q-1 8 3 13z" fill="#fff"/>
+    <path d="M-12-6q0-13 12-13T12-6Q12 10 0 10T-12-6z" fill="#fff"/>
+    <path d="M-15-15q0-12 16-12 15 1 14 10-14-5-30 2z" fill="#d3121b"/><path d="M2-27l2-3" fill="none"/>
+    <path d="M-5-9v7M5-9v7" fill="none" stroke-width="2.200"/><path d="M-4 3q4 4 8 0" fill="none" stroke="#d3121b" stroke-width="2.500"/>`,
 };
 
-export const icon = (kind) =>
-  `<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[kind]}</svg>`;
-
-export const iconPaths = (kind) => ICONS[kind];
+export const art = (kind) => `<g class="art">${ART[kind]}</g>`;
+export const icon = (kind) => `<svg class="icon" viewBox="-31 -31 62 62" aria-hidden="true">${art(kind)}</svg>`;
 
 export const LOGO = '<span class="logo" aria-label="Mimă &amp; Co."><span>Mimă</span> <i>&amp;</i> <span>Co.</span></span>';
 
@@ -24,7 +42,7 @@ export function front(card, slot) {
   const rows = card.words.map((word, i) => {
     const on = i === slot;
     return `<span class="row${on ? ' on' : ''}${i === card.red ? ' red' : ''}" style="--c:${SLOTS[i].hex}">
-      <span class="tag${i === 4 || i === 2 || i === 1 ? ' light' : ''}">${icon(SLOTS[i].kind)}</span>
+      <span class="tag">${icon(SLOTS[i].kind)}</span>
       <span class="word"${on ? '' : ' aria-hidden="true"'}>${esc(word)}</span></span>`;
   });
   return `<span class="side front">${rows.join('')}</span>`;

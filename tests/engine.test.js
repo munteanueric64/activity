@@ -4,7 +4,7 @@ import { createGame, act, viewFor, slotOf, isOpen, timeLeft, makeFields, SLOTS }
 import { CARDS } from '../js/words.js';
 
 const teams = (n) => Array.from({ length: n }, (_, i) => ({ name: `E${i + 1}`, hex: '#000' }));
-const game = (n = 3, length = 36) => createGame({ teams: teams(n), length }, CARDS);
+const game = (n = 3, length = 48) => createGame({ teams: teams(n), length }, CARDS);
 const go = (s, action, now = 0) => act(s, action, { cards: CARDS, now });
 
 // Aduce jocul în timpul turei, cu runda deschisă sau nu, după cum cere testul.
@@ -71,9 +71,11 @@ test('nimeni nu e dat înapoi sub start sau în runda deschisă', () => {
 
 test('câștigă cine ajunge primul, fără număr exact', () => {
   const g = game(2, 24);
+  g.teams[0].pos = 19;
+  assert.equal(go(playing(g, 5), { type: 'resolve', winner: 0 }).winner, null, 'ultimul câmp nu e finalul');
   g.teams[0].pos = 22;
   const s = go(playing(g, 5), { type: 'resolve', winner: 0 });
-  assert.equal(s.teams[0].pos, 24);
+  assert.equal(s.teams[0].pos, 25);
   assert.equal(s.winner, 0);
   assert.equal(s.phase, 'finished');
 });
@@ -146,9 +148,10 @@ test('pachetul se reamestecă atunci când se termină', () => {
 });
 
 test('tabla: lungimea corectă și tipuri diferite între grupurile de culori', () => {
-  for (const n of [24, 36, 48]) {
+  for (const n of [24, 40, 48]) {
     const f = makeFields(n);
     assert.equal(f.length, n + 1);
-    for (let i = 6; i < f.length; i += 6) assert.notEqual(SLOTS[f[i]].kind, SLOTS[f[i - 1]].kind);
+    assert.equal(f[0], f[1], 'de la start se joacă primul câmp');
+    for (let i = 7; i < f.length; i += 6) assert.notEqual(SLOTS[f[i]].kind, SLOTS[f[i - 1]].kind);
   }
 });

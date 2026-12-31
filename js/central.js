@@ -1,5 +1,5 @@
 // Ecranul central: ține starea jocului, desenează tabla și primește comenzile telefoanelor.
-import { createGame, act, viewFor, slotOf, isOpen, isPaused, timeLeft, SLOTS, LENGTHS } from './engine.js';
+import { createGame, act, viewFor, slotOf, isOpen, isPaused, timeLeft, SLOTS, LENGTHS, goalOf } from './engine.js';
 import { CARDS } from './words.js';
 import { hostRoom, newCode, phoneUrl, LOCAL } from './net.js';
 import { createBoard } from './board.js';
@@ -24,9 +24,13 @@ const dialog = document.getElementById('dialog');
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    if (saved?.code && saved.setup) return saved;
+    if (saved?.code && saved.setup) {
+      if (!LENGTHS.includes(saved.setup.length)) saved.setup.length = 48;
+      if (!LENGTHS.includes(saved.game?.length)) saved.game = null;
+      return saved;
+    }
   } catch { /* salvare lipsă sau stricată: începem de la zero */ }
-  return { code: newCode(), setup: { teams: TEAMS.slice(0, 2), length: 36 }, game: null };
+  return { code: newCode(), setup: { teams: TEAMS.slice(0, 2), length: 48 }, game: null };
 }
 
 const store = load();
@@ -267,6 +271,7 @@ function renderGame() {
     app.innerHTML = '<div id="board"></div><aside id="side"></aside>';
     board = createBoard(app.querySelector('#board'), g, () => play('step'));
   }
+  board.pick(g.card?.value);
   const b = banner(g);
   const order = g.teams.map((t, i) => ({ ...t, i }));
   app.querySelector('#side').innerHTML = `
@@ -278,7 +283,7 @@ function renderGame() {
     <p class="paper result" ${g.result ? '' : 'hidden'}>${g.result ? describe(g.result, g.teams) : ''}</p>
     <ul class="score${g.teams.length > 3 ? ' two' : ''}">${order.map((t) => `
       <li style="--t:${t.hex}" class="${t.i === g.current && g.phase !== 'finished' ? 'now' : ''}">
-        <span>${esc(t.name)}</span><i class="dot" data-seat="${t.i}"></i><b>${t.pos}<small>/${g.length}</small></b></li>`).join('')}
+        <span>${esc(t.name)}</span><i class="dot" data-seat="${t.i}"></i><b>${t.pos === goalOf(g) ? 'Final' : `${t.pos}<small>/${g.length}</small>`}</b></li>`).join('')}
     </ul>
     <div class="tools">
       <button class="pill" id="undo" ${g.undo ? '' : 'disabled'}>Anulează</button>

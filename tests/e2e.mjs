@@ -145,7 +145,7 @@ try {
   await central.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('mima-joc'));
     Object.assign(s.game, { current: 0 });
-    s.game.teams[0].pos = 35;
+    s.game.teams[0].pos = 46;
     addEventListener('pagehide', () => localStorage.setItem('mima-joc', JSON.stringify(s)));
   });
   await central.reload();

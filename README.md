@@ -4,9 +4,9 @@ Joc de petrecere pe 2–6 echipe: desenezi pe foaie, explici sau mimezi. Tabla s
 
 ## Cum se joacă
 
-1. Deschideți pagina pe laptop, alegeți echipele și lungimea tablei.
+1. Deschideți pagina pe laptop, alegeți echipele și lungimea tablei (24, 40 sau 48 de câmpuri).
 2. Câte un telefon din fiecare echipă scanează codul QR și își alege echipa.
-3. Echipa la rând alege pe telefon un cartonaș de 3, 4 sau 5. Se joacă doar cuvântul evidențiat, după culoarea câmpului.
+3. Echipa la rând alege pe telefon un cartonaș de 3, 4 sau 5. Se joacă doar cuvântul evidențiat, după culoarea câmpului. De la start se joacă prima culoare de pe tablă.
 4. Înainte de Start se poate cere o singură dată „Alt cartonaș”. După Start sunt 60 de secunde.
 5. Ghicit: pionul avansează cu cifra de pe cartonaș. Neghicit: rămâne pe loc.
 6. **Rundă deschisă** (cuvânt roșu): ghicesc toate echipele. Echipa proprie avansează 6; dacă ghicește alta, ea avansează 4, iar echipa jucătorului 2.
