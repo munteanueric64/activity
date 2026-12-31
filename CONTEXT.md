@@ -21,17 +21,5 @@ O poziție de pe tablă, care determină cuvântul de jucat de pe cartonaș.
 _Avoid_: Loc, căsuță, pătrat
 
 **Tură**:
-Intervalul cronometrat în care un singur jucător al unei echipe joacă, unul după altul, oricâte cartonașe apucă.
+Rândul unei echipe: un singur jucător joacă un singur cuvânt, contra cronometru.
 _Avoid_: Rundă, mutare
-
-**Ghicit**:
-Un cartonaș al cărui cuvânt a fost ghicit de echipă în timpul turei; valorează un punct.
-_Avoid_: Corect, câștigat
-
-**Sărit**:
-Un cartonaș la care jucătorul a renunțat în timpul turei; scade un punct.
-_Avoid_: Ratat, pasat
-
-**Avans**:
-Diferența dintre cartonașele ghicite și cele sărite într-o tură, adică numărul de câmpuri cu care se mută echipa.
-_Avoid_: Scor, punctaj
