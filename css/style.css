@@ -83,6 +83,8 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .row.red .word { color: var(--red); }
 .row.on { transform: scale(1.05); box-shadow: 0 0 0 1.300cqw var(--yellow), 0 1.500cqw 4cqw #0008; }
 .row.on .word { opacity: 1; font-size: 7.600cqw; }
+.row.long .word { font-size: 5.800cqw; }
+.row.on.long .word { font-size: 6.400cqw; }
 
 /* Ecranul central */
 .central { font-size: clamp(14px, 1.25vw, 26px); }

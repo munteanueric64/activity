@@ -41,7 +41,7 @@ export const back = (value) =>
 export function front(card, slot) {
   const rows = card.words.map((word, i) => {
     const on = i === slot;
-    return `<span class="row${on ? ' on' : ''}${i === card.red ? ' red' : ''}" style="--c:${SLOTS[i].hex}">
+    return `<span class="row${on ? ' on' : ''}${i === card.red ? ' red' : ''}${word.length > 22 ? ' long' : ''}" style="--c:${SLOTS[i].hex}">
       <span class="tag">${icon(SLOTS[i].kind)}</span>
       <span class="word"${on ? '' : ' aria-hidden="true"'}>${esc(word)}</span></span>`;
   });
