@@ -1,4 +1,4 @@
-# Activity
+# Mimă & Co.
 
 Joc de ghicit pe echipe, proiect personal, jucat cu toți participanții în aceeași cameră. Tabla se vede pe un ecran comun, iar cartonașele pe telefoane.
 
@@ -23,3 +23,11 @@ _Avoid_: Loc, căsuță, pătrat
 **Tură**:
 Rândul unei echipe: un singur jucător joacă un singur cuvânt, contra cronometru.
 _Avoid_: Rundă, mutare
+
+**Rundă deschisă**:
+O tură al cărei cuvânt este scris cu roșu, la care pot ghici toate echipele.
+_Avoid_: Rundă roșie, tură liberă
+
+**Avans**:
+Numărul de câmpuri cu care se mută un pion: cifra cartonașului sau, în runda deschisă, o valoare fixă.
+_Avoid_: Scor, puncte
