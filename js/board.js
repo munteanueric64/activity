@@ -37,7 +37,22 @@ function pile(value, y, h) {
     <text y="${h * 0.32}" font-size="${h * 0.62}" fill="#ffd205" stroke-width="13">${value}</text></g>`;
 }
 
-export function createBoard(el, game, onStep) {
+// Aspectul propriu fiecărui joc: ce se vede pe câmpuri și în coloana din dreapta.
+const MIMA = {
+  felt: ['#1f8f45', '#075426'],
+  pile: ['#8cc63a', '#2a9a3d', '#017a41'],
+  field(game, i) {
+    const { hex, kind } = SLOTS[game.fields[i]];
+    return { hex, art: art(kind) };
+  },
+  piles(top, bottom) {
+    const space = (bottom - top) / 3;
+    const h = Math.min(190, space - 14);
+    return [...VALUES].reverse().map((v, k) => pile(v, top + space * (k + 0.5), h)).join('');
+  },
+};
+
+export function createBoard(el, game, onStep, skin = MIMA) {
   const goal = goalOf(game);
   const rows = game.length / COLS;
   const pitch = (H - 2 * TOP + GAP) / rows;
@@ -75,16 +90,13 @@ export function createBoard(el, game, onStep) {
   const scale = Math.min(CELL / 66, cellH / 63);
   const fields = cells.map(({ i, d }) => {
     const [x, y] = at(i);
-    const { hex, kind } = SLOTS[game.fields[i]];
+    const { hex, art } = skin.field(game, i);
     return `<path d="${d}" fill="${hex}" class="cell"/><path d="${d}" fill="url(#glow)"/>
-      <g transform="translate(${x} ${y}) scale(${scale})">${art(kind)}</g>`;
+      <g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
   }).join('');
   const under = (cls) => cells.map(({ d }) => `<path d="${d}" class="under ${cls}"/>`).join('');
 
-  const pileTop = startY + 66;
-  const pileSpace = (goalY - 66 - pileTop) / 3;
-  const pileH = Math.min(190, pileSpace - 14);
-  const piles = [...VALUES].reverse().map((v, k) => pile(v, pileTop + pileSpace * (k + 0.5), pileH)).join('');
+  const piles = skin.piles(startY + 66, goalY - 66, DECK_X);
 
   // Raze din dreptunghiuri mici, ca lumina de pe tablă.
   const rays = Array.from({ length: 150 }, (_, k) => {
@@ -99,8 +111,8 @@ export function createBoard(el, game, onStep) {
 
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tabla de joc">
     <defs>
-      <radialGradient id="felt"><stop offset="0" stop-color="#1f8f45"/><stop offset="1" stop-color="#075426"/></radialGradient>
-      <radialGradient id="pileFill"><stop offset="0" stop-color="#8cc63a"/><stop offset=".6" stop-color="#2a9a3d"/><stop offset="1" stop-color="#017a41"/></radialGradient>
+      <radialGradient id="felt"><stop offset="0" stop-color="${skin.felt[0]}"/><stop offset="1" stop-color="${skin.felt[1]}"/></radialGradient>
+      <radialGradient id="pileFill"><stop offset="0" stop-color="${skin.pile[0]}"/><stop offset=".6" stop-color="${skin.pile[1]}"/><stop offset="1" stop-color="${skin.pile[2]}"/></radialGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <clipPath id="inside"><rect x="14" y="14" width="${W - 28}" height="${H - 28}" rx="10"/></clipPath>
     </defs>

@@ -1,0 +1,39 @@
+/* Doar diferențele față de ../css/style.css. */
+body {
+  background:
+    repeating-conic-gradient(from 0deg, #ffffff12 0 3deg, transparent 3deg 9deg) fixed,
+    radial-gradient(circle, #5aa9ea, #3b7dd4 40%, #2a5cb4 65%, #1d3f8f) fixed;
+}
+.back, .front { background: radial-gradient(circle, #6db7f2, #2f6fd0 60%, #1b3f93); }
+.back .talk { width: 74cqw; margin-top: 8cqw; }
+.front { border-color: var(--yellow); }
+
+.number, .front .tag {
+  font: 400 1.5em/1 Titlu, sans-serif; color: #fff; -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill;
+}
+.number { background: var(--c); border: 3px solid var(--ink); border-radius: 12px; padding: .1em .45em; }
+.front .tag { width: 13cqw; font-size: 9cqw; }
+.front .row { height: 13.500cqw; }
+.front .word { font-size: 6.400cqw; }
+.front .row.on { height: 19cqw; transform: scale(1.04); }
+.front .row.on .word { font-size: 10cqw; }
+.front .row.on.long .word { font-size: 7.600cqw; }
+
+.num { text-anchor: middle; font-family: Titlu, sans-serif; fill: #fff; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+.star { fill: #fff; stroke: var(--red); stroke-width: 3.500; stroke-linejoin: round; }
+
+.count { font-size: 1.2em; }
+.count b { font: 400 1.5em/1 Titlu, sans-serif; }
+.count b + b { margin-left: .5em; }
+.played { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3em; }
+.played li, .review button { background: var(--t); border: 2px solid var(--ink); border-radius: 10px; }
+.played li { padding: .1em .5em; }
+.played .miss, .review .miss span { text-decoration: line-through; }
+.miss small { display: inline-block; text-decoration: none; }
+.gains { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em; }
+.gains b { font: 400 1.1em/1 Titlu, sans-serif; background: var(--t); border: 3px solid var(--ink); border-radius: 99px; padding: .3em .7em; }
+
+.review { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.review button { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .6em; min-height: 44px; padding: .2em .7em; font-size: 1.15em; text-align: left; }
+.review small { flex: none; max-width: 45%; }
+.turn .alert { text-align: center; }
