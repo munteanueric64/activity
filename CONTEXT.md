@@ -1,0 +1,21 @@
+# Activity
+
+Joc de ghicit pe echipe, pentru uz intern, jucat cu toți participanții în aceeași cameră. Tabla se vede pe un ecran comun, iar cartonașele pe telefoane.
+
+## Language
+
+**Ecran central**:
+Afișajul comun, vizibil tuturor, pe care se desfășoară jocul.
+_Avoid_: Host, server, browser
+
+**Telefonul echipei**:
+Singurul telefon prin care o echipă participă la joc, folosit doar pentru cartonașe.
+_Avoid_: Controller, client
+
+**Cartonaș**:
+Un set de cuvinte, dintre care unul singur este cel de jucat, în funcție de câmpul pe care se află echipa.
+_Avoid_: Carte, card
+
+**Câmp**:
+O poziție de pe tablă, care determină cuvântul de jucat de pe cartonaș.
+_Avoid_: Loc, căsuță, pătrat
